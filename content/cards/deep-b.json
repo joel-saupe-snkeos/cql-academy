@@ -1,0 +1,122 @@
+[
+  {
+    "lesson": "dd-07",
+    "q": "At run time `X` has the wrong type. What do `X is T`, `X as T` and `cast X as T` return?",
+    "a": "`false`, `null`, and a run-time error."
+  },
+  {
+    "lesson": "dd-07",
+    "q": "What type does `/` produce for two Integers?",
+    "a": "Decimal: `7 / 2` is `3.5`. Use `div` to truncate (`7 div 2` is `3`)."
+  },
+  {
+    "lesson": "dd-07",
+    "q": "Name four implicit conversions the translator can insert.",
+    "a": "Integer → Long or Decimal, Integer or Decimal → Quantity, Date → DateTime, Code → Concept. Also FHIR → System types via FHIRHelpers."
+  },
+  {
+    "lesson": "dd-07",
+    "q": "`'Diabetes' = 'diabetes'` vs `'Diabetes' ~ 'diabetes'`?",
+    "a": "`false` vs `true`. `=` is case-sensitive; `~` ignores case and normalizes whitespace."
+  },
+  {
+    "lesson": "dd-07",
+    "q": "`null = null` vs `null ~ null`?",
+    "a": "`null` vs `true`. Equivalence never returns null."
+  },
+  {
+    "lesson": "dd-07",
+    "q": "What does `~` compare for two Code values?",
+    "a": "Only `code` and `system`, so differing display or version doesn't matter."
+  },
+  {
+    "lesson": "dd-07",
+    "q": "`@2024-01-31 + 1 month` vs `+ 1 'mo'`: which for date math?",
+    "a": "`1 month` (unquoted calendar keyword). It respects month lengths, giving `@2024-02-29`. UCUM `'mo'` is fixed-length."
+  },
+  {
+    "lesson": "dd-08",
+    "q": "The four measure scoring types?",
+    "a": "Proportion, ratio, continuous variable, cohort."
+  },
+  {
+    "lesson": "dd-08",
+    "q": "Denominator exclusion vs denominator exception?",
+    "a": "An exclusion removes the subject entirely, applied first. An exception removes them only if they did *not* meet the numerator."
+  },
+  {
+    "lesson": "dd-08",
+    "q": "Proportion measure performance rate?",
+    "a": "(Numerator − Numerator Exclusion) ÷ (Denominator − Denominator Exclusion − Denominator Exception)"
+  },
+  {
+    "lesson": "dd-08",
+    "q": "In an episode-based measure, what does every population define return?",
+    "a": "A list of the population basis type, such as `List<Encounter>`. Each episode counts separately."
+  },
+  {
+    "lesson": "dd-08",
+    "q": "What does `Measure/$data-requirements` return?",
+    "a": "A Library listing the data the measure needs: resource types, profiles, code filters and date filters."
+  },
+  {
+    "lesson": "dd-09",
+    "q": "Which PlanDefinition condition `kind` decides whether an action applies?",
+    "a": "`applicability`. Only `true` applies it; `false` and null skip it."
+  },
+  {
+    "lesson": "dd-09",
+    "q": "What does `PlanDefinition/$apply` produce in R4?",
+    "a": "A CarePlan containing a RequestGroup of proposed actions (RequestOrchestration in R5)."
+  },
+  {
+    "lesson": "dd-09",
+    "q": "What does the `cqf-library` extension do on a Questionnaire?",
+    "a": "Attaches a Library, so CQL expressions in the form (like an `initialExpression`) can refer to its defines."
+  },
+  {
+    "lesson": "dd-09",
+    "q": "`text/cql-identifier` vs `text/cql-expression`?",
+    "a": "An identifier names a define in an attached library. An expression is inline CQL evaluated with those libraries available."
+  },
+  {
+    "lesson": "dd-09",
+    "q": "FHIRPath or CQL in a form?",
+    "a": "FHIRPath for in-form behavior (calculations, enableWhen). CQL for clinical pre-population, ideally server-side via `$populate` or from pre-compiled ELM."
+  },
+  {
+    "lesson": "dd-10",
+    "q": "What goes in a FHIR Library's `content`?",
+    "a": "Base64 attachments: the CQL (`text/cql`) for people and tools, and the ELM (`application/elm+json`) for engines."
+  },
+  {
+    "lesson": "dd-10",
+    "q": "Besides ELM, what four things does every CQL engine need?",
+    "a": "A data provider, a terminology provider, a library loader for includes, and parameters plus an evaluation timestamp."
+  },
+  {
+    "lesson": "dd-11",
+    "q": "The \"most recent\" pattern?",
+    "a": "Filter, sort by time, take the last:\n`Last([Observation: \"Body Weight\"] O where O.status = 'final' sort by ...)`"
+  },
+  {
+    "lesson": "dd-11",
+    "q": "Why write `[Observation: \"Body Weight\"]` instead of `[Observation] O where O.code in \"Body Weight\"`?",
+    "a": "The value set becomes part of the retrieve, so it appears in data requirements and the data layer can filter at the source."
+  },
+  {
+    "lesson": "dd-11",
+    "q": "What does `Message(source, condition, code, severity, message)` return?",
+    "a": "`source`, unchanged. It emits a message when `condition` is true; severity `'Error'` halts evaluation."
+  },
+  {
+    "lesson": "dd-12",
+    "q": "Why end an ED visit discharge window 7 days before the Measurement Period ends?",
+    "a": "So every qualifying visit's 7-day follow-up window is observable. Otherwise late-December visits count as failures too early."
+  },
+  {
+    "lesson": "dd-12",
+    "q": "`days between` vs `difference in days between` for `@2025-03-04T22:00` → `@2025-03-08T10:00`?",
+    "a": "`3` vs `4`. `days between` counts whole 24-hour days; `difference` counts midnights crossed."
+  }
+]

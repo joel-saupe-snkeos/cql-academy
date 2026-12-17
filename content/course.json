@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "tracks": [
+    {
+      "id": "crash",
+      "title": "Crash Course",
+      "subtitle": "Zero to writing real CQL. Do these in order.",
+      "lessons": [
+        { "id": "cc-01", "title": "What Is CQL?", "summary": "Why CQL exists, where it runs, and how it fits with FHIR.", "minutes": 8 },
+        { "id": "cc-02", "title": "Anatomy of a Library", "summary": "Every line of a CQL file, from the library header to define statements.", "minutes": 10 },
+        { "id": "cc-03", "title": "Types, Literals & Operators", "summary": "The building blocks: Integer, Decimal, String, DateTime, Quantity, lists and tuples.", "minutes": 12 },
+        { "id": "cc-04", "title": "Null & Three-Valued Logic", "summary": "Why true, false and null all matter, and how to stay sane.", "minutes": 9 },
+        { "id": "cc-05", "title": "Retrieving Data", "summary": "The [Square Bracket] retrieve: how CQL pulls FHIR resources.", "minutes": 10 },
+        { "id": "cc-06", "title": "Queries I: Filter, Shape, Sort", "summary": "Aliases, where, return, sort by and let.", "minutes": 12 },
+        { "id": "cc-07", "title": "Queries II: Relationships", "summary": "with, without and multi-source queries.", "minutes": 11 },
+        { "id": "cc-08", "title": "Terminology", "summary": "Code systems, value sets, codes, concepts and why ~ beats =.", "minutes": 10 },
+        { "id": "cc-09", "title": "Dates, Times & Intervals", "summary": "Temporal literals, durations and the timing phrases CQL is famous for.", "minutes": 14 },
+        { "id": "cc-10", "title": "Your First Measure", "summary": "Put it all together: populations, Measure resources and results.", "minutes": 14 }
+      ]
+    },
+    {
+      "id": "deep",
+      "title": "Deep Dives",
+      "subtitle": "Pick any order once you've finished the crash course.",
+      "lessons": [
+        { "id": "dd-01", "title": "The FHIR Data Model in CQL", "summary": "Model info, FHIRHelpers, choice types, QI-Core, extensions and references.", "minutes": 16 },
+        { "id": "dd-02", "title": "Time Mastery", "summary": "Precision, uncertainty, calendar math, time zones and age calculations.", "minutes": 16 },
+        { "id": "dd-03", "title": "Interval Algebra", "summary": "Every interval operator, boundaries, null ends, collapse and expand.", "minutes": 15 },
+        { "id": "dd-04", "title": "Lists In Depth", "summary": "Aggregates, set operations, indexing, flatten, singleton from and more.", "minutes": 13 },
+        { "id": "dd-05", "title": "Advanced Queries", "summary": "Multi-source, nested queries, aggregate, latest-value patterns.", "minutes": 15 },
+        { "id": "dd-06", "title": "Functions, Libraries & Reuse", "summary": "Functions, fluent functions, includes, versions and shared libraries.", "minutes": 14 },
+        { "id": "dd-07", "title": "The Type System", "summary": "is, as, cast, convert, implicit conversions, equality vs equivalence.", "minutes": 14 },
+        { "id": "dd-08", "title": "Quality Measures In Depth", "summary": "Scoring types, episode-based measures, stratifiers, SDEs, MeasureReport.", "minutes": 18 },
+        { "id": "dd-09", "title": "CQL for Decision Support & Forms", "summary": "PlanDefinition, CDS Hooks, and CQL inside SDC Questionnaires.", "minutes": 16 },
+        { "id": "dd-10", "title": "ELM, Engines & Tooling", "summary": "The translator, ELM JSON, engines, FHIR Library packaging and testing.", "minutes": 15 },
+        { "id": "dd-11", "title": "Patterns, Performance & Pitfalls", "summary": "Idioms the pros use and the mistakes everyone makes once.", "minutes": 15 },
+        { "id": "dd-12", "title": "Capstone: A Real-World Library", "summary": "Build an episode-based measure end to end.", "minutes": 20 }
+      ]
+    }
+  ],
+  "cards": ["cards/crash-a.json", "cards/crash-b.json", "cards/deep-a.json", "cards/deep-b.json"]
+}

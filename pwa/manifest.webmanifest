@@ -1,0 +1,23 @@
+{
+  "name": "CQL Academy",
+  "short_name": "CQL Academy",
+  "description": "Learn FHIR Clinical Quality Language: a crash course, deep dives, quizzes, flashcards and a timing lab.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b1020",
+  "theme_color": "#0b1020",
+  "categories": ["education", "medical"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Flashcards", "url": "./#/cards" },
+    { "name": "Timing Lab", "url": "./#/lab" },
+    { "name": "Exam Mode", "url": "./#/exam" }
+  ]
+}

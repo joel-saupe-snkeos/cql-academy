@@ -1,0 +1,22 @@
+[
+  { "lesson": "cc-01", "q": "What does CQL stand for?", "a": "Clinical Quality Language: HL7's standard for shareable, executable clinical logic." },
+  { "lesson": "cc-01", "q": "What is ELM?", "a": "Expression Logical Model: the typed expression tree (JSON or XML) CQL is translated into. Engines run ELM, not CQL text." },
+  { "lesson": "cc-01", "q": "Which FHIR resource carries CQL and ELM?", "a": "`Library`. CQL (`text/cql`) and ELM (`application/elm+json`) are base64 attachments in `Library.content`." },
+  { "lesson": "cc-01", "q": "What two providers does a CQL engine rely on?", "a": "A data provider (clinical data, e.g. from a FHIR server) and a terminology provider (value set expansion and membership)." },
+  { "lesson": "cc-01", "q": "Which CQL version is current, and which is most deployed?", "a": "CQL 2.0 (R2 STU 1) is current. Most deployed content, including US eCQMs, targets CQL 1.5.x." },
+  { "lesson": "cc-02", "q": "Double quotes vs single quotes in CQL?", "a": "`\"Office Visits\"` is an identifier (a name).\n`'finished'` is a string." },
+  { "lesson": "cc-02", "q": "Why include FHIRHelpers?", "a": "It converts FHIR types (`FHIR.dateTime`, `FHIR.Period`, `FHIR.code`) to CQL types (`DateTime`, `Interval<DateTime>`, `String`), and the model info applies the conversions implicitly." },
+  { "lesson": "cc-02", "q": "What does `context Patient` do?", "a": "Each following definition is evaluated once per patient, and retrieves return only that patient's data. `Patient` is the current patient resource." },
+  { "lesson": "cc-02", "q": "Default context when none is declared?", "a": "`Unfiltered` (unless the data model declares a default). Always declare `context Patient` for patient logic." },
+  { "lesson": "cc-02", "q": "How do you hide a definition from libraries that include yours?", "a": "Mark it private:\n`define private \"Helper\": ...`" },
+  { "lesson": "cc-03", "q": "What is `10 / 4`? And `10 div 4`?", "a": "`10 / 4` is `2.5` (`/` always returns a Decimal).\n`10 div 4` is `2` (truncated division)." },
+  { "lesson": "cc-03", "q": "What does dividing by zero return?", "a": "`null`. CQL arithmetic doesn't throw." },
+  { "lesson": "cc-03", "q": "`+` vs `&` for strings?", "a": "`'a' + null` is `null` (propagates).\n`'a' & null` is `'a'` (null treated as empty)." },
+  { "lesson": "cc-03", "q": "`@2026-03-15` vs `@2026-03-15T`?", "a": "A Date vs a DateTime with day precision (the trailing `T`)." },
+  { "lesson": "cc-04", "q": "What is `null = null`?", "a": "`null`. Test with `X is null`. (`null ~ null` is `true`.)" },
+  { "lesson": "cc-04", "q": "`false and null`? `true or null`?", "a": "`false` and `true`. When the unknown can't change the outcome, CQL returns the outcome." },
+  { "lesson": "cc-04", "q": "What do where clauses and measure populations do with null?", "a": "Treat it as not met: only `true` keeps a row or puts a patient in a population." },
+  { "lesson": "cc-04", "q": "`Count({1, null, 3})` and `exists { null }`?", "a": "`2` and `false`. Both ignore null elements." },
+  { "lesson": "cc-05", "q": "What does a retrieve with no matches return?", "a": "An empty list `{ }`, never null." },
+  { "lesson": "cc-05", "q": "Value set filter vs direct reference code filter in a retrieve?", "a": "Value set: membership (`in`).\nSingle code: equivalence (`~`), matching system and code, ignoring display." }
+]

@@ -1,0 +1,22 @@
+[
+  {"lesson":"cc-06","q":"In what order must query clauses appear?","a":"Source + alias, then `let`, `with`/`without`, `where`, `return`, `sort`. Any can be omitted; none can be reordered."},
+  {"lesson":"cc-06","q":"Which elements does a `where` clause keep?","a":"Only those whose condition is `true`. False and null are both dropped."},
+  {"lesson":"cc-06","q":"Does `return` keep duplicates?","a":"No, it's distinct by default. Use `return all` to keep them."},
+  {"lesson":"cc-06","q":"Inside `sort by`, how do you refer to values?","a":"By properties of the result element (e.g. `sort by start of period`), not through the alias. With a `return` clause, by fields of what you returned."},
+  {"lesson":"cc-06","q":"Why must `First`/`Last` be paired with a sort?","a":"Retrieves don't guarantee order, so without `sort by` the first or last element is arbitrary."},
+  {"lesson":"cc-06","q":"The \"most recent value\" pattern?","a":"Filter → sort ascending by time → `Last(...)`.\n(Or sort descending and take `First`.)"},
+  {"lesson":"cc-07","q":"What does `with ... such that` return?","a":"Main-source elements with at least one related match. It's a semi-join: related data never appears in the output."},
+  {"lesson":"cc-07","q":"What does `without ... such that` do?","a":"Keeps main-source elements with no related element satisfying the condition (an anti-join)."},
+  {"lesson":"cc-07","q":"What does a multi-source query without `return` produce?","a":"Tuples with one field per alias, e.g. `{ E: Encounter, BP: Observation }`, for every combination that passes `where`."},
+  {"lesson":"cc-08","q":"`=` vs `~` for Codes?","a":"`~` compares code and system only (ignores display and version). `=` is stricter. Use `~` for codes."},
+  {"lesson":"cc-08","q":"When is `concept in \"Value Set\"` true for a CodeableConcept?","a":"When any of its codings is in the value set."},
+  {"lesson":"cc-08","q":"VSAC value set URL format?","a":"`http://cts.nlm.nih.gov/fhir/ValueSet/<OID>`"},
+  {"lesson":"cc-08","q":"FHIR Coding and CodeableConcept map to which CQL types?","a":"Coding → `Code`; CodeableConcept → `Concept`. FHIRHelpers converts them implicitly."},
+  {"lesson":"cc-09","q":"`years between` vs `difference in years between` for 2012-12-31 → 2013-01-01?","a":"`years between` = 0 (whole years elapsed).\n`difference in years between` = 1 (boundaries crossed)."},
+  {"lesson":"cc-09","q":"What is `@2024-03 < @2024-03-15`?","a":"`null`: the left value doesn't know its day."},
+  {"lesson":"cc-09","q":"Does `Now()` change during an evaluation?","a":"No. `Now()` and `Today()` are fixed for the whole evaluation."},
+  {"lesson":"cc-09","q":"`during` vs `overlaps`?","a":"`during`: entirely inside the other interval.\n`overlaps`: shares at least one point."},
+  {"lesson":"cc-09","q":"What does `X 3 days or less before Y` mean?","a":"X is before Y by at most 3 days. (`3 days or more before`: X is on or before Y − 3 days.)"},
+  {"lesson":"cc-10","q":"Proportion measure score formula (basic)?","a":"Numerator ÷ (Denominator − Denominator Exclusions − Denominator Exceptions)"},
+  {"lesson":"cc-10","q":"How does a Measure point at a population's logic?","a":"`criteria.language = \"text/cql-identifier\"` and `criteria.expression` = the name of a define in the Library."}
+]
